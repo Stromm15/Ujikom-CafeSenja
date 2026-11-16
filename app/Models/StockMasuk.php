@@ -12,4 +12,13 @@ class StockMasuk extends Model
     public function bahan(): BelongsTo{
         return $this->belongsTo(BahanBaku::class);
     }
+
+    // untuk menambah stok bahan saat ada pembelian baru secara otomatis
+    protected static function booted()
+    {
+        static::created(function ($pembelian) {
+
+            $pembelian->bahan->increment('stock', $pembelian->jumlah);
+        });
+    }
 }

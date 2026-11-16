@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['nama', 'satuan', 'harga', 'stok', 'batas_min'])]
+#[Fillable(['nama', 'satuan', 'harga', 'stock', 'batas_min'])]
 class BahanBaku extends Model
 {
     public function reseps(): HasMany{
