@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\BahanBakus\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -23,24 +24,32 @@ class BahanBakusTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('nama')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable()
+                    ->label('Nama Bahan Baku'),
                 TextColumn::make('satuan')
-                    ->badge(),
+                    ->badge()
+                    ->label('Satuan'),
                 TextColumn::make('stock')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->color(fn ($record): string => $record->stock <= $record->batas_minimum ? 'danger' : 'success')
+                    ->label('Jumlah Stock'),
                 TextColumn::make('harga')
-                    ->numeric()
-                    ->sortable(),
+                    ->money('IDR', locale: 'id')
+                    ->sortable()
+                    ->label('Harga Satuan'),
                 TextColumn::make('batas_min')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->label('Batas Minimum'),
             ])
             ->filters([
                 //
             ])
             ->recordActions([
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -13,22 +13,29 @@ class BahanBakuForm
         return $schema
             ->components([
                 TextInput::make('nama')
-                    ->required(),
+                    ->required()
+                    ->maxLength(255)
+                    ->label('Nama Bahan Baku'),
                 Select::make('satuan')
                     ->options(['g' => 'G', 'ml' => 'Ml', 'pcs' => 'Pcs'])
-                    ->required(),
+                    ->required()
+                    ->native(false)
+                    ->label('Satuan Bahan'),
                 TextInput::make('stock')
                     ->required()
                     ->numeric()
-                    ->default(0.0),
+                    ->default(0.0)
+                    ->label('Stock'),
                 TextInput::make('harga')
                     ->required()
                     ->numeric()
-                    ->default(0.0),
+                    ->prefix('Rp')
+                    ->label('Harga Satuan'),
                 TextInput::make('batas_min')
                     ->required()
                     ->numeric()
-                    ->default(0.0),
+                    ->default(10)
+                    ->label('Batas Minimum Stok'),
             ]);
     }
 }
