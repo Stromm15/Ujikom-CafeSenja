@@ -18,7 +18,7 @@ class StockMasukResource extends Resource
 {
     protected static ?string $model = StockMasuk::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowDownTray;
 
     protected static ?string $navigationLabel = 'Kelola Stock Masuk';
 

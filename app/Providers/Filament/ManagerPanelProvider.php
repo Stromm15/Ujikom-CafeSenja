@@ -20,6 +20,11 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+use Filament\View\PanelsRenderHook;
+use Illuminate\Support\Facades\Blade;
+use App\Filament\Clusters\Laporan\LaporanCluster;
+
+
 class ManagerPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
@@ -29,11 +34,16 @@ class ManagerPanelProvider extends PanelProvider
             ->id('manager')
             ->path('manager')
             ->login(Login::class)
+            ->renderHook(
+            PanelsRenderHook::HEAD_END,
+            fn (): string => Blade::render("@vite(['resources/css/app.css', 'resources/js/app.js'])"),
+            )
             ->colors([
                 'primary' => Color::Amber,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->discoverClusters(in: app_path('Filament/Clusters'), for: 'App\\Filament\\Clusters',)
             ->pages([
                 Dashboard::class,
             ])
@@ -56,5 +66,7 @@ class ManagerPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+
+
     }
 }
