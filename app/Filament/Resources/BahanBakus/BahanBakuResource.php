@@ -21,7 +21,7 @@ class BahanBakuResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArchiveBox;
 
     protected static ?string $recordTitleAttribute = 'nama';
-    protected static ?string $navigationLabel = 'Kelola Bahan Baku';
+    protected static ?string $pluralLabel = 'Kelola Bahan Baku';
 
     public static function form(Schema $schema): Schema
     {

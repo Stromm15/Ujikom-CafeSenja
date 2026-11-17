@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'harga' => [
+        'url' => env('UKK_API_URL'),
+        'key' => env('UKK_API_KEY'),
+    ],
+
 ];

@@ -21,7 +21,7 @@ class MenuResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
     protected static ?string $recordTitleAttribute = 'nama';
-    protected static ?string $navigationLabel = 'Kelola Menu';
+    protected static ?string $pluralLabel = 'Kelola Menu';
 
     public static function form(Schema $schema): Schema
     {

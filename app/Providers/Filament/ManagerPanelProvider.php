@@ -23,7 +23,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Blade;
 use App\Filament\Clusters\Laporan\LaporanCluster;
-
+use Illuminate\Support\HtmlString;
 
 class ManagerPanelProvider extends PanelProvider
 {
@@ -33,6 +33,11 @@ class ManagerPanelProvider extends PanelProvider
             ->default()
             ->id('manager')
             ->path('manager')
+            ->brandLogo(fn () => new HtmlString('
+                    <span class="text-4xl font-bold tracking-tight">
+                        Kafe <span style="color: #f59e0b;">Senja</span>
+                    </span>
+                '))
             ->login(Login::class)
             ->renderHook(
             PanelsRenderHook::HEAD_END,

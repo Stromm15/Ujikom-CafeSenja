@@ -20,7 +20,7 @@ class StockMasukResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowDownTray;
 
-    protected static ?string $navigationLabel = 'Kelola Stock Masuk';
+    protected static ?string $pluralLabel = 'Kelola Stock Masuk';
 
     public static function form(Schema $schema): Schema
     {
