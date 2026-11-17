@@ -23,5 +23,12 @@ class DatabaseSeeder extends Seeder
             'no_hp' => '089900',
             'password' => '123',
         ]);
+
+        User::create([
+            'role' => 'kasir',
+            'nama' => 'Arfa',
+            'no_hp' => '080000',
+            'password' => '123',
+        ]);
     }
 }

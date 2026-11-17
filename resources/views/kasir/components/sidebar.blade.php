@@ -38,7 +38,7 @@
     </div>
 
     <!-- Bagian Bawah: Tombol Keluar -->
-    <form action="{{ url('/logout') }}" method="POST">
+    <form action="{{ route('logout') }}" method="POST">
         @csrf
         <button type="submit"
                 class="w-full py-2.5 text-center text-sm font-bold text-gray-900 bg-white border-2 border-black rounded-xl hover:bg-gray-100 transition-colors cursor-pointer">

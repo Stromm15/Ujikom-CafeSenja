@@ -25,25 +25,30 @@
             </div>
             <hr>
 
-            <form action="" method="POST" class="space-y-4">
+            <form action="{{ route('login') }}" method="POST" class="space-y-4">
                 @csrf
+
                 <div>
-                    <label for="username" class="block text-sm font-medium text-gray-700">No HP</label>
-                    <input type="text" name="username" id="username" required
+                    <label for="no_hp" class="block text-sm font-medium text-gray-700">No HP</label>
+                    <input type="text" name="no_hp" id="no_hp" required
+                        value="{{ old('no_hp') }}"
                         class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500">
+
+                    @error('no_hp')
+                        <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
+
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
                     <input type="password" name="password" id="password" required
                         class="w-full px-3 py-2 mt-1 border rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500">
                 </div>
-                {{-- <button type="submit"
-                    class="w-full px-4 py-2 font-extrabold border-2 border-black text-black bg-[#FF9F38] rounded-md hover:bg-[#ed912f] focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500">
+
+                <button type="submit"
+                    class="w-full px-4 py-2 font-extrabold border-2 border-black text-black bg-[#FF9F38] rounded-md hover:bg-[#ed912f]">
                     Masuk
-                </button> --}}
-                <a href="{{ route('kasir.index') }}" class="w-full px-4 py-2 font-extrabold border-2 border-black text-black bg-[#FF9F38] rounded-md hover:bg-[#ed912f] focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500">
-                Masuk
-                </a>
+                </button>
             </form>
         </div>
     </div>
