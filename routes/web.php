@@ -18,7 +18,7 @@ Route::post('/logout', [LoginController::class, 'logout'])
 Route::get('/kasir/buat-pesanan', [BuatPesananController::class, 'index'])
     ->middleware('auth')
     ->name('kasir.index');
-    
+
 Route::post('/kasir/buat-pesanan', [BuatPesananController::class, 'store'])
     ->middleware('auth')
     ->name('kasir.store');
@@ -28,3 +28,8 @@ Route::post('/kasir/buat-pesanan', [BuatPesananController::class, 'store'])
 Route::get('/kasir/daftar-pesanan', [DaftarPesananController::class, 'index'])
     ->middleware('auth')
     ->name('kasir.daftar-pesanan');
+
+
+Route::patch('/kasir/pesanan/{pesanan}/status', [DaftarPesananController::class, 'updateStatus'])
+    ->middleware('auth')
+    ->name('kasir.pesanan.status');

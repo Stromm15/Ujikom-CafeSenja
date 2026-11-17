@@ -1,14 +1,18 @@
+
 import Swal from 'sweetalert2';
 
 
+// ==========================================
+// 1. KERANJANG PESANAN
+// ==========================================
+
 const daftarKeranjang = document.getElementById('daftarKeranjang');
 
-// Jalankan hanya jika halaman kasir sedang dibuka
 if (daftarKeranjang) {
 
     let keranjang = [];
 
-    // Format angka menjadi Rupiah
+    // Format Rupiah
     function rupiah(angka) {
         return 'Rp ' + angka.toLocaleString('id-ID');
     }
@@ -33,23 +37,13 @@ if (daftarKeranjang) {
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button
-                            type="button"
-                            data-aksi="kurang"
-                            data-id="${item.id}"
-                            class="rounded-lg bg-gray-100 px-2 py-1">
-                            -
-                        </button>
+                        <button type="button" data-aksi="kurang" data-id="${item.id}"
+                            class="rounded-lg bg-gray-100 px-2 py-1">-</button>
 
                         <span>${item.jumlah}</span>
 
-                        <button
-                            type="button"
-                            data-aksi="tambah"
-                            data-id="${item.id}"
-                            class="rounded-lg bg-gray-100 px-2 py-1">
-                            +
-                        </button>
+                        <button type="button" data-aksi="tambah" data-id="${item.id}"
+                            class="rounded-lg bg-gray-100 px-2 py-1">+</button>
                     </div>
                 </div>
             `).join('');
@@ -127,7 +121,10 @@ if (daftarKeranjang) {
     }
 
 
-    // Membuat pesanan dan menyimpan ke database
+    // ==========================================
+    // 2. MEMBUAT PESANAN
+    // ==========================================
+
     const tombolPesanan = document.getElementById('buatPesanan');
 
     tombolPesanan.addEventListener('click', async function () {
@@ -135,6 +132,7 @@ if (daftarKeranjang) {
         const nomorMeja = document.getElementById('nomorMeja').value;
         const metodeBayar = document.getElementById('metodeBayar').value;
 
+        // Validasi keranjang
         if (keranjang.length === 0) {
             Swal.fire({
                 icon: 'warning',
@@ -144,6 +142,7 @@ if (daftarKeranjang) {
             return;
         }
 
+        // Validasi nomor meja
         if (nomorMeja === '') {
             Swal.fire({
                 icon: 'warning',
@@ -153,6 +152,7 @@ if (daftarKeranjang) {
             return;
         }
 
+        // Validasi pembayaran
         if (metodeBayar === '') {
             Swal.fire({
                 icon: 'warning',
@@ -162,7 +162,7 @@ if (daftarKeranjang) {
             return;
         }
 
-        // Siapkan data pesanan
+        // Data yang dikirim ke Laravel
         const dataPesanan = {
             nomor_meja: nomorMeja,
             metode_bayar: metodeBayar,
@@ -172,24 +172,16 @@ if (daftarKeranjang) {
             }))
         };
 
-        // Hitung total untuk ditampilkan pada konfirmasi
-        const subtotal = keranjang.reduce(
-            (total, item) => total + (item.harga * item.jumlah), 0
-        );
-
-        const service = Math.round(subtotal * 0.05 * 100) / 100;
-        const pajak = Math.round((subtotal + service) * 0.10 * 100) / 100;
-        const total = subtotal + service + pajak;
-
         // Konfirmasi pesanan
         const konfirmasi = await Swal.fire({
             title: 'Buat Pesanan?',
+            text: 'Pastikan menu dan pembayaran sudah benar.',
             icon: 'question',
             showCancelButton: true,
             confirmButtonText: 'Ya, Buat Pesanan',
             cancelButtonText: 'Periksa Lagi',
             confirmButtonColor: '#FF9F38',
-            cancelButtonColor: '#6b7280',
+            cancelButtonColor: '#6b7280'
         });
 
         if (!konfirmasi.isConfirmed) return;
@@ -202,9 +194,7 @@ if (daftarKeranjang) {
                 title: 'Menyimpan Pesanan...',
                 text: 'Mohon tunggu sebentar.',
                 allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
+                didOpen: () => Swal.showLoading()
             });
 
             const response = await fetch(tombolPesanan.dataset.url, {
@@ -221,21 +211,20 @@ if (daftarKeranjang) {
             const hasil = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    hasil.message || 'Pesanan gagal disimpan.'
-                );
+                throw new Error(hasil.message || 'Pesanan gagal disimpan.');
             }
 
-            // Kosongkan keranjang
+            // Kosongkan keranjang setelah berhasil
             keranjang = [];
             tampilkanKeranjang();
 
             document.getElementById('nomorMeja').value = '';
             document.getElementById('metodeBayar').value = '';
 
-            Swal.fire({
+            await Swal.fire({
                 icon: 'success',
                 title: 'Pesanan Berhasil!',
+                text: 'Pesanan berhasil disimpan.',
                 confirmButtonText: 'Selesai',
                 confirmButtonColor: '#FF9F38'
             });
@@ -249,18 +238,18 @@ if (daftarKeranjang) {
             });
 
         } finally {
-
             tombolPesanan.disabled = false;
-
         }
 
     });
 
-
 }
 
 
-// Filter kategori menu
+// ==========================================
+// 3. FILTER KATEGORI MENU
+// ==========================================
+
 const tombolKategori = document.querySelectorAll('.filter-kategori');
 const daftarMenu = document.querySelectorAll('.item-menu');
 
@@ -291,6 +280,36 @@ tombolKategori.forEach(tombol => {
 
         this.classList.remove('bg-white', 'text-black');
         this.classList.add('bg-[#FF9F38]', 'text-white');
+
+    });
+
+});
+
+
+// ==========================================
+// 4. KONFIRMASI STATUS PESANAN
+// ==========================================
+
+document.querySelectorAll('.form-status').forEach(form => {
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+        const konfirmasi = await Swal.fire({
+            title: this.dataset.title,
+            text: this.dataset.text,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Lanjutkan',
+            cancelButtonText: 'Kembali',
+            confirmButtonColor: '#FF9F38',
+            cancelButtonColor: '#6b7280'
+        });
+
+        if (konfirmasi.isConfirmed) {
+            this.submit();
+        }
 
     });
 

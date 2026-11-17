@@ -12,13 +12,13 @@
         <!-- Daftar Menu -->
         <nav class="mt-8 space-y-2">
             <!-- Menu: Buat pesanan -->
-            <a href="{{ url('/buat-pesanan') }}"
+            <a href="{{ route('kasir.index') }}"
                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('buat-pesanan*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Buat pesanan
             </a>
 
             <!-- Menu: Daftar pesanan -->
-            <a href="{{ url('/daftar-pesanan') }}"
+            <a href="{{ route('kasir.daftar-pesanan') }}"
                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('daftar-pesanan*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Daftar pesanan
             </a>
