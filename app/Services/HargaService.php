@@ -3,13 +3,12 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use App\Models\BahanBaku;
 
 class HargaService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function ambilHarga(): array{
+    public function ambilHarga(): array
+    {
         $response = Http::withHeaders([
             'X-API-Key' => config('services.harga.key'),
         ])
@@ -21,18 +20,21 @@ class HargaService
         return $response->json();
     }
 
-    public function updateHarga(): int{
+    public function updateHarga(): int
+    {
         $response = $this->ambilHarga();
 
         $jumlahUpdate = 0;
+        $tanggalUpdate = $response['diperbarui'] ?? null;
 
         foreach ($response['data'] as $item) {
-            $bahan = \App\Models\BahanBaku::where('kode', $item['kode'])->first();
+            $bahan = BahanBaku::where('kode', $item['kode'])->first();
 
             if ($bahan) {
                 $bahan->update([
-                    'harga' => $item['harga_per_satuan'],
-                ]);
+                'harga' => $item['harga_per_satuan'],
+                'diperbarui' => $tanggalUpdate,
+            ]);
 
                 $jumlahUpdate++;
             }

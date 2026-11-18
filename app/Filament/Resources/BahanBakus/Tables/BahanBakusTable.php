@@ -43,6 +43,10 @@ class BahanBakusTable
                     ->numeric()
                     ->sortable()
                     ->label('Batas Minimum'),
+                TextColumn::make('diperbarui')
+                    ->date('d M Y')
+                    ->placeholder('-')
+                    ->label('Tanggal Pembaruan Harga'),
             ])
             ->filters([
                 //
