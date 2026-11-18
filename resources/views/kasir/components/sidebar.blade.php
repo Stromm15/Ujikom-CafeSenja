@@ -24,7 +24,7 @@
             </a>
 
             <!-- Menu: Daftar menu -->
-            <a href="{{ url('/daftar-menu') }}"
+            <a href="{{ route('kasir.daftar-menu') }}"
                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('daftar-menu*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Daftar menu
             </a>
