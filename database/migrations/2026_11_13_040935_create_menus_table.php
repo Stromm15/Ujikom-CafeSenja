@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('menus', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('kode')->nullable()->unique();
             $table->string('nama');
             $table->enum('kategori',['makanan','minuman']);
             $table->enum('status', ['habis','tersedia']);

@@ -16,7 +16,8 @@ return new class extends Migration
             $table->timestamps();
             $table->foreignId('menu_id')->constrained('menus')->cascadeOnDelete();
             $table->foreignId('bahan_id')->constrained('bahan_bakus')->cascadeOnDelete();
-            $table->decimal('takaran',10,2);
+            $table->decimal('takaran', 10, 2);
+            $table->unique(['menu_id', 'bahan_id']);
         });
     }
 

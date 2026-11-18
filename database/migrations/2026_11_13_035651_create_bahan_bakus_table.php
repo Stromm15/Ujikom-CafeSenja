@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('bahan_bakus', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string('nama')->unique;
+            $table->string('nama')->unique();
             $table->enum('satuan', ['g', 'ml', 'pcs']);
             $table->decimal('stock', 10, 2)->default(0);
             $table->decimal('harga', 10, 2)->default(0);
