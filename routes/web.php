@@ -3,6 +3,7 @@
 use App\Http\Controllers\Kasir\BuatPesananController;
 use App\Http\Controllers\Kasir\DaftarMenuController;
 use App\Http\Controllers\Kasir\DaftarPesananController;
+use App\Http\Controllers\Kasir\ResetPasswordController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,28 +17,34 @@ Route::post('/login', [LoginController::class, 'authenticate'])
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
-Route::get('/kasir/buat-pesanan', [BuatPesananController::class, 'index'])
-    ->middleware('auth')
-    ->name('kasir.index');
-
-Route::post('/kasir/buat-pesanan', [BuatPesananController::class, 'store'])
-    ->middleware('auth')
-    ->name('kasir.store');
 
 
+// Route milik kasir
+Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
 
-Route::get('/kasir/daftar-pesanan', [DaftarPesananController::class, 'index'])
-    ->middleware('auth')
-    ->name('kasir.daftar-pesanan');
+    // Buat Pesanan
+    Route::get('/buat-pesanan', [BuatPesananController::class, 'index'])
+        ->name('kasir.index');
+    Route::post('/buat-pesanan', [BuatPesananController::class, 'store'])
+        ->name('kasir.store');
 
+    // Daftar Pesanan
+    Route::get('/daftar-pesanan', [DaftarPesananController::class, 'index'])
+        ->name('kasir.daftar-pesanan');
+    Route::patch('/pesanan/{pesanan}/status', [DaftarPesananController::class, 'updateStatus'])
+        ->name('kasir.pesanan.status');
 
-Route::patch('/kasir/pesanan/{pesanan}/status', [DaftarPesananController::class, 'updateStatus'])
-    ->middleware('auth')
-    ->name('kasir.pesanan.status');
+    // Daftar Menu
+    Route::get('/daftar-menu', [DaftarMenuController::class, 'index'])
+        ->name('kasir.daftar-menu');
 
+    // Reset Password Pelanggan
+    Route::get('/reset-password', [ResetPasswordController::class, 'index'])
+        ->name('kasir.reset-password');
+    Route::patch('/reset-password/{user}', [ResetPasswordController::class, 'reset'])
+        ->name('kasir.reset-password.reset');
 
-
-
-Route::get('/kasir/daftar-menu', [DaftarMenuController::class, 'index'])
-    ->middleware('auth')
-    ->name('kasir.daftar-menu');
+    // Ganti Password Kasir
+    Route::put('/ganti-password', [ResetPasswordController::class, 'updatePassword'])
+        ->name('kasir.ganti-password');
+});

@@ -78,7 +78,7 @@
 
     <button id="buatPesanan"
         data-url="{{ route('kasir.store') }}"
-        class="mt-6 w-full rounded-xl bg-[#FF9F38] py-3 font-bold text-white hover:bg-[#ec9333] transition">
+        class="mt-6 w-full rounded-xl bg-[#FF9F38] py-3 font-bold hover:bg-[#ec9333] transition border-2 border-black">
         Buat Pesanan
     </button>
 

@@ -14,7 +14,9 @@ class BuatPesananController extends Controller
 {
     public function index()
     {
-        $menus = Menu::where('is_aktif', true)->get();
+        $menus = Menu::with('reseps.bahan')
+            ->where('is_aktif', true)
+            ->get();
 
         return view('kasir.pages.BuatPesanan', compact('menus'));
     }
@@ -33,12 +35,19 @@ class BuatPesananController extends Controller
 
             $subtotal = 0;
             $daftarMenu = [];
+            $kebutuhanGabungan = [];
 
             foreach ($data['items'] as $item) {
 
                 $menu = Menu::with('reseps.bahan')
                     ->where('is_aktif', true)
                     ->findOrFail($item['menu_id']);
+
+                if (strtolower($menu->status) === 'habis') {
+                    throw ValidationException::withMessages([
+                        'stok' => "Menu {$menu->nama} sedang habis.",
+                    ]);
+                }
 
                 $harga = $menu->harga_jual;
                 $jumlah = $item['jumlah'];
@@ -58,17 +67,23 @@ class BuatPesananController extends Controller
                     ]);
                 }
 
-                // Periksa stok setiap bahan
+                // Hitung kebutuhan gabungan semua item dalam satu pesanan.
                 foreach ($menu->reseps as $resep) {
+                    $kebutuhanGabungan[$resep->bahan_id] =
+                        ($kebutuhanGabungan[$resep->bahan_id] ?? 0)
+                        + ($resep->takaran * $jumlah);
+                }
+            }
 
-                    $bahan = $resep->bahan;
-                    $dibutuhkan = $resep->takaran * $jumlah;
+            foreach ($kebutuhanGabungan as $bahanId => $dibutuhkan) {
+                $bahan = \App\Models\BahanBaku::find($bahanId);
 
-                    if (!$bahan || $bahan->stock < $dibutuhkan) {
-                        throw ValidationException::withMessages([
-                            'stok' => "Stok bahan tidak mencukupi untuk menu {$menu->nama}.",
-                        ]);
-                    }
+                if (! $bahan || $bahan->stock < $dibutuhkan) {
+                    throw ValidationException::withMessages([
+                        'stok' => $bahan
+                            ? "Stok {$bahan->nama} tidak cukup. Dibutuhkan {$dibutuhkan} {$bahan->satuan}, tersedia {$bahan->stock}."
+                            : 'Stok bahan tidak mencukupi.',
+                    ]);
                 }
             }
 
@@ -111,6 +126,8 @@ class BuatPesananController extends Controller
                     $bahan->stock -= $dibutuhkan;
                     $bahan->save();
                 }
+
+                $this->sinkronkanStatusMenu($item['menu']);
             }
 
             return $pesanan;
@@ -121,5 +138,24 @@ class BuatPesananController extends Controller
             'kode_pesanan' => $pesanan->kode_pesanan,
             'total' => $pesanan->total,
         ], 201);
+    }
+
+    private function sinkronkanStatusMenu(Menu $menu): void
+    {
+        $menu->load('reseps.bahan');
+
+        if ($menu->reseps->isEmpty()) {
+            $menu->update(['status' => 'habis']);
+            return;
+        }
+
+        $bisaDipesan = $menu->reseps->every(function ($resep) {
+            return $resep->bahan
+                && (float) $resep->bahan->stock >= (float) $resep->takaran;
+        });
+
+        $menu->update([
+            'status' => $bisaDipesan ? 'tersedia' : 'habis',
+        ]);
     }
 }

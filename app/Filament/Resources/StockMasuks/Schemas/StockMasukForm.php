@@ -22,6 +22,7 @@ class StockMasukForm
                 TextInput::make('jumlah')
                     ->required()
                     ->numeric()
+                    ->minValue(0.01)
                     ->label('Jumlah'),
                 DateTimePicker::make('tanggal')
                     ->required()
@@ -30,7 +31,9 @@ class StockMasukForm
                 TextInput::make('harga')
                     ->required()
                     ->numeric()
-                    ->label('Harga Beli')
+                    ->label('Total Harga Beli')
+                    ->helperText('Masukkan total harga sesuai struk pembelian.')
+                    ->minValue(0)
                     ->prefix('Rp'),
             ]);
     }

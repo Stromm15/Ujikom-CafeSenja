@@ -24,13 +24,12 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <!-- Daftar Menu -->
-            <section class="xl:col-span-2">
+            <section class="lg:col-span-2">
 
                 <!-- Filter Kategori -->
                 <div class="mb-5 flex flex-wrap gap-3">
-
                     <button
                         type="button"
                         class="filter-kategori rounded-xl bg-[#FF9F38] px-5 py-2 text-sm font-semibold text-white border-2 border-black"
@@ -51,32 +50,23 @@
                         data-kategori="makanan">
                         Makanan
                     </button>
-
                 </div>
 
                 <!-- Daftar Menu -->
                 <div id="daftarMenu" class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
                     @forelse ($menus as $menu)
-
                         <div
                             class="item-menu"
                             data-kategori="{{ strtolower($menu->kategori) }}">
-
                             @include('kasir.components.kartu-menu', [
                                 'menu' => $menu
                             ])
-
                         </div>
-
                     @empty
-
                         <p class="text-gray-500">
                             Belum ada menu tersedia.
                         </p>
-
                     @endforelse
-
                 </div>
 
             </section>

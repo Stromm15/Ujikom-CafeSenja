@@ -15,7 +15,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Override;
 
-#[Fillable(['nama', 'no_hp', 'password', 'role'])]
+#[Fillable(['nama', 'no_hp', 'password', 'role', 'wajib_ganti_pw'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasName
 {

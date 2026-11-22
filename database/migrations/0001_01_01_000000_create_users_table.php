@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('nama');
             $table->string('no_hp')->unique();
             $table->string('password');
+            $table->boolean('wajib_ganti_pw')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

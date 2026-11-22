@@ -54,6 +54,20 @@ class DaftarPesananController extends Controller
                             );
                         }
                     }
+
+                    if ($detail->menu) {
+                        $detail->menu->load('reseps.bahan');
+
+                        $bisaDipesan = $detail->menu->reseps->isNotEmpty()
+                            && $detail->menu->reseps->every(function ($resep) {
+                                return $resep->bahan
+                                    && (float) $resep->bahan->stock >= (float) $resep->takaran;
+                            });
+
+                        $detail->menu->update([
+                            'status' => $bisaDipesan ? 'tersedia' : 'habis',
+                        ]);
+                    }
                 }
 
                 $pesanan->status = 'Batal';

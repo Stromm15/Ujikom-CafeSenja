@@ -1,6 +1,17 @@
 @props(['menu'])
 
-<div class="w-full max-w-[250px] rounded-2xl border-2 border-black bg-white p-3.5 shadow-sm flex flex-col justify-between">
+@php
+    $bisaDipesan = strtolower($menu->status) !== 'habis'
+        && $menu->reseps->isNotEmpty()
+        && $menu->reseps->every(fn ($resep) => $resep->bahan
+            && $resep->bahan->stock >= $resep->takaran);
+
+    $alasanTidakBisa = $menu->reseps->isEmpty()
+        ? 'Belum memiliki resep'
+        : 'Habis';
+@endphp
+
+<div class="w-full max-w-62.5 rounded-2xl border-2 border-black p-3.5 shadow-sm flex flex-col justify-between {{ $bisaDipesan ? 'bg-white' : 'bg-gray-200 opacity-70' }}">
 
     <div>
         <h2 class="font-extrabold text-gray-800 text-lg leading-tight">
@@ -17,9 +28,9 @@
     </div>
 
     <div class="mt-3">
-        @if (strtolower($menu->status) === 'habis')
-            <span class="block w-full text-center rounded-lg bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-600">
-                Habis
+        @if (! $bisaDipesan)
+            <span class="block w-full cursor-not-allowed text-center rounded-lg bg-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-600">
+                {{ $alasanTidakBisa }}
             </span>
         @else
             <button

@@ -24,16 +24,19 @@ class BahanBakuForm
                 TextInput::make('stock')
                     ->required()
                     ->numeric()
+                    ->minValue(0)
                     ->default(0.0)
                     ->label('Stock'),
                 TextInput::make('harga')
                     ->required()
                     ->numeric()
+                    ->minValue(0)
                     ->prefix('Rp')
                     ->label('Harga Satuan'),
                 TextInput::make('batas_min')
                     ->required()
                     ->numeric()
+                    ->minValue(0)
                     ->default(10)
                     ->label('Batas Minimum Stok'),
             ]);

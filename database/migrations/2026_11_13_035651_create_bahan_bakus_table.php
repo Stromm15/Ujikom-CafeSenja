@@ -18,7 +18,7 @@ return new class extends Migration
             $table->enum('satuan', ['g', 'ml', 'pcs']);
             $table->decimal('stock', 10, 2)->default(0);
             $table->decimal('harga', 10, 2)->default(0);
-            $table->decimal('batas_min', 10, 2)->default(0);
+            $table->decimal('batas_min', 10, 2)->default(10);
             $table->date('diperbarui')->nullable();
         });
     }

@@ -44,22 +44,19 @@ class MenuForm
                     ])
                     ->required(),
 
-                Select::make('status')
-                    ->options([
-                        'habis' => 'Habis',
-                        'tersedia' => 'Tersedia',
-                    ])
-                    ->required(),
-
                 TextInput::make('harga_jual')
                     ->required()
                     ->numeric()
+                    ->minValue(0)
                     ->prefix('Rp')
                     ->label('Harga Jual'),
 
                 Toggle::make('is_aktif')
-                    ->required()
-                    ->label('Status Menu (aktif/nonaktif)'),
+                    ->label('Status Menu (aktif/nonaktif)')
+                    ->onColor('success')
+                    ->offColor('danger')
+                    ->required(),
+
 
                 // Resep / Bahan Baku
                 Repeater::make('reseps')

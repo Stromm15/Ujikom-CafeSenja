@@ -13,25 +13,25 @@
         <nav class="mt-8 space-y-2">
             <!-- Menu: Buat pesanan -->
             <a href="{{ route('kasir.index') }}"
-               class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('buat-pesanan*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
+                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->routeIs('kasir.index') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Buat pesanan
             </a>
 
             <!-- Menu: Daftar pesanan -->
             <a href="{{ route('kasir.daftar-pesanan') }}"
-               class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('daftar-pesanan*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
+                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->routeIs('kasir.daftar-pesanan*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Daftar pesanan
             </a>
 
             <!-- Menu: Daftar menu -->
             <a href="{{ route('kasir.daftar-menu') }}"
-               class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('daftar-menu*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
+                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->routeIs('kasir.daftar-menu*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Daftar menu
             </a>
 
             <!-- Menu: Reset password -->
-            <a href="{{ url('/reset-password') }}"
-               class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->is('reset-password*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
+            <a href="{{ route('kasir.reset-password') }}"
+                class="block px-4 py-3 rounded-xl text-sm font-bold transition-colors {{ request()->routeIs('kasir.reset-password*') ? 'bg-[#FF9F38] text-white' : 'text-gray-800 hover:bg-[#FF9F38] hover:text-white' }}">
                 Reset password
             </a>
         </nav>
