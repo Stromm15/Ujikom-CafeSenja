@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'role' => 'manager',
             'nama' => 'Rani',
-            'no_hp' => '08990077',
+            'no_hp' => '0899007711',
             'password' => '123',
             'wajib_ganti_pw' => false,
         ]);
@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'role' => 'kasir',
             'nama' => 'Arfa',
-            'no_hp' => '08000077',
+            'no_hp' => '0800007711',
             'password' => '123',
             'wajib_ganti_pw' => false,
         ]);
@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'pelanggan',
             'nama' => 'Sukirman',
             'no_hp' => '08129277',
-            'password' => '123',
+            'password' => '12345678',
             'wajib_ganti_pw' => false,
         ]);
     }

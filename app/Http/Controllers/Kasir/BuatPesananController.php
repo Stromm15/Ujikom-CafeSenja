@@ -67,7 +67,7 @@ class BuatPesananController extends Controller
                     ]);
                 }
 
-                // Hitung kebutuhan gabungan semua item dalam satu pesanan.
+                // Hitung kebutuhan gabungan semua item dalam satu pesanan
                 foreach ($menu->reseps as $resep) {
                     $kebutuhanGabungan[$resep->bahan_id] =
                         ($kebutuhanGabungan[$resep->bahan_id] ?? 0)

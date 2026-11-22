@@ -1,0 +1,241 @@
+/* mobile/src/theme/senja.css */
+* {
+  box-sizing: border-box;
+}
+
+/* Latar belakang krem seperti desain */
+ion-content {
+  --background: #fdf0d5;
+}
+
+.senja-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  font-family: sans-serif;
+  color: #111;
+}
+
+.brand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  margin: -20px -16px 24px -16px;
+  padding: 16px;
+  border-bottom: 1.5px solid #111;
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  color: #111;
+}
+
+.brand-title span {
+  color: #f59e0b;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: #555;
+  margin: 2px 0 0 0;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.senja-input {
+  width: 100%;
+  background: #e5e5e5 !important;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #111 !important;
+  outline: none;
+}
+
+.hint-text {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.btn-senja {
+  width: 100%;
+  background: #f59e0b;
+  color: #111;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 13px;
+  border: 1.5px solid #111;
+  border-radius: 10px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.btn-senja:disabled {
+  opacity: 0.6;
+}
+
+.btn-logout-outline {
+  background: transparent;
+  border: 1.5px solid #111;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+}
+
+.brand-header .btn-logout-outline {
+  border: 1.5px solid #dc2626;
+  color: #dc2626;
+  background: #ffffff;
+}
+
+.menu-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.menu-card.habis {
+  background: #f5f5f5;
+  opacity: 0.75;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-qty {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-qty:disabled {
+  border-color: #ccc;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.metode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.btn-metode {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #bbb;
+  background: #fff;
+  color: #111;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-metode.active {
+  border-color: #111;
+  background: #fef3c7;
+  color: #111;
+}
+
+.struk-box {
+  border: 1.5px solid #222;
+  border-radius: 10px;
+  padding: 14px;
+  background: #fff;
+  margin-top: 14px;
+}
+
+.struk-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.kode-unik-card {
+  border: 1.5px dashed #f59e0b;
+  background: #fffbeb;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 70px;
+  border-top: 1.5px solid #111;
+  background: #fff;
+  padding: 14px 8px calc(14px + env(safe-area-inset-bottom)) 8px;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  font-size: 16px;
+  color: #666;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-item ion-icon,
+.nav-item svg {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.nav-item.active {
+  color: #d97706;
+  font-weight: 800;
+}

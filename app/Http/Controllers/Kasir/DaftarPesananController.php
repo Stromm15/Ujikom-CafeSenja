@@ -12,7 +12,7 @@ class DaftarPesananController extends Controller
 {
     public function index(Request $request)
     {
-        $pesanans = Pesanan::with('details.menu')
+        $pesanans = Pesanan::with(['details.menu', 'pelanggan'])
             ->when($request->kode, function ($query, $kode) {
                 $query->where('kode_pesanan', 'like', "%{$kode}%");
             })

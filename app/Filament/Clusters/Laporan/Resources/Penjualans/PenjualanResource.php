@@ -3,14 +3,10 @@
 namespace App\Filament\Clusters\Laporan\Resources\Penjualans;
 
 use App\Filament\Clusters\Laporan\LaporanCluster;
-use App\Filament\Clusters\Laporan\Resources\Penjualans\Pages\CreatePenjualan;
-use App\Filament\Clusters\Laporan\Resources\Penjualans\Pages\EditPenjualan;
 use App\Filament\Clusters\Laporan\Resources\Penjualans\Pages\ListPenjualans;
-use App\Filament\Clusters\Laporan\Resources\Penjualans\Pages\ViewPenjualan;
 use App\Filament\Clusters\Laporan\Resources\Penjualans\Schemas\PenjualanForm;
 use App\Filament\Clusters\Laporan\Resources\Penjualans\Schemas\PenjualanInfolist;
 use App\Filament\Clusters\Laporan\Resources\Penjualans\Tables\PenjualansTable;
-use App\Models\Penjualan;
 use App\Models\Pesanan;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -29,9 +25,10 @@ class PenjualanResource extends Resource
     protected static ?string $recordTitleAttribute = 'kode_pesanan';
 
     protected static ?string $navigationLabel = 'Penjualan';
-    protected static ?string $modelLabel = 'Penjualan';
-    protected static ?string $pluralModelLabel = 'Laporan Penjualan';
 
+    protected static ?string $modelLabel = 'Penjualan';
+
+    protected static ?string $pluralModelLabel = 'Laporan Penjualan';
 
     public static function canCreate(): bool
     {
@@ -65,18 +62,13 @@ class PenjualanResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array
     {
         return [
             'index' => ListPenjualans::route('/'),
-            // 'create' => CreatePenjualan::route('/create'),
-            // 'view' => ViewPenjualan::route('/{record}'),
-            // 'edit' => EditPenjualan::route('/{record}/edit'),
         ];
     }
 }

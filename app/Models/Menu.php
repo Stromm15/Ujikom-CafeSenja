@@ -18,4 +18,18 @@ class Menu extends Model
     public function detailPesanans(): HasMany{
         return $this->hasMany(DetailPesanan::class);
     }
+
+    public function sinkronkanStatus(): void
+    {
+        $this->loadMissing('reseps.bahan');
+
+        $cukup = $this->reseps->isNotEmpty()
+            && $this->reseps->every(fn ($r) => $r->bahan && $r->bahan->stock >= $r->takaran);
+
+        $statusBaru = $cukup ? 'tersedia' : 'habis';
+
+        if (strtolower($this->status) !== $statusBaru) {
+            $this->update(['status' => $statusBaru]);
+        }
+    }
 }

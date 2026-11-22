@@ -24,6 +24,13 @@
 /storage/*.key
 /storage/pail
 /vendor
+/mobile/node_modules
+/mobile/dist
+/mobile/.ionic
+/mobile/android/build
+/mobile/android/app/build
+/mobile/android/.gradle
+/mobile/android/local.properties
 _ide_helper.php
 Homestead.json
 Homestead.yaml

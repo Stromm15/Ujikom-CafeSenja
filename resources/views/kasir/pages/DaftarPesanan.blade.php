@@ -119,8 +119,17 @@
                             </td>
 
                             <!-- Sumber -->
-                            <td class="px-3 py-4 whitespace-nowrap">
-                                {{ $pesanan->pelanggan_id ? 'APK' : 'Kasir' }}
+                            <td class="px-4 py-4">
+                                @if ($pesanan->pelanggan_id)
+                                    <div class="flex flex-col gap-1">
+                                        <span class="font-medium">APK</span>
+                                        <span class="text-gray-500 text-xs">
+                                            {{ $pesanan->pelanggan?->no_hp ?? '-' }}
+                                        </span>
+                                    </div>
+                                @else
+                                    <span class="font-medium">Kasir</span>
+                                @endif
                             </td>
 
                             <!-- Total -->
@@ -266,6 +275,13 @@
                                             {{ $pesanan->pelanggan_id ? 'APK' : 'Kasir' }}
                                         </span>
                                     </div>
+
+                                    @if ($pesanan->pelanggan_id)
+                                        <div class="flex justify-between">
+                                            <span>Pelanggan</span>
+                                            <span class="font-semibold">{{ $pesanan->pelanggan?->nama ?? '-' }}</span>
+                                        </div>
+                                    @endif
 
                                     <div class="flex justify-between">
                                         <span>Metode bayar</span>
