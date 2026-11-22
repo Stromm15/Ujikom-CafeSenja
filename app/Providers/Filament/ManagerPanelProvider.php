@@ -23,6 +23,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Blade;
 use App\Filament\Clusters\Laporan\LaporanCluster;
+use App\Filament\Pages\Auth\EditProfile;
 use Illuminate\Support\HtmlString;
 
 class ManagerPanelProvider extends PanelProvider
@@ -38,6 +39,7 @@ class ManagerPanelProvider extends PanelProvider
                         Kafe <span style="color: #f59e0b;">Senja</span>
                     </span>
                 '))
+            ->profile(EditProfile::class)
             ->login(Login::class)
             ->renderHook(
             PanelsRenderHook::HEAD_END,
