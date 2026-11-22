@@ -1,58 +1,244 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Kedai Kopi Senja
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Ringkasan
 
-## About Laravel
+Kedai Kopi Senja adalah sistem manajemen kafe berbasis web dan aplikasi Android untuk Manajer, Kasir, dan Pelanggan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Manajer mengelola menu, resep, bahan baku, stok masuk, batas minimum stok, serta laporan penjualan, bahan menipis, HPP, dan margin. Kasir membuat pesanan, mengubah status pesanan, membatalkan pesanan yang masih Baru, melihat daftar menu, dan mereset password pelanggan. Pelanggan menggunakan APK untuk mendaftar, login, mengganti password, memilih meja, membuat pesanan, memantau status, dan membuka struk pesanan miliknya.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Server dan tampilan web
 
-## Learning Laravel
+- PHP 8.3
+- Laravel 13
+- Filament 5
+- Blade dan CSS/Vite
+- MySQL/MariaDB
+- Laravel HTTP Client untuk integrasi Supplier
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### APK pelanggan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Ionic React
+- React 19
+- TypeScript
+- Vite
+- Capacitor untuk Android
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Laravel dan Filament dipilih untuk pengelolaan data Manajer dan tampilan Kasir. Ionic React digunakan untuk APK karena dapat dijalankan pada Android dan berkomunikasi dengan server melalui API.
 
-## Agentic Development
+## 3. Cara Menjalankan Server
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Perangkat yang digunakan adalah Windows dengan Laragon.
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+cd C:\laragon\www\cafesenja
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database MySQL/MariaDB, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=cafesenja
+DB_USERNAME=root
+DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+SUPPLIER_URL=https://alamat-layanan-supplier
+SUPPLIER_API_KEY=isi_api_key_supplier
+```
 
-## Code of Conduct
+Sesuaikan nama konfigurasi Supplier dengan `config/services.php` apabila perlu.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Jalankan migrasi dan seeder:
 
-## Security Vulnerabilities
+```powershell
+php artisan migrate
+php artisan db:seed
+npm run build
+php artisan serve --host=0.0.0.0 --port=8000
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Impor CSV
 
-## License
+Impor CSV dilakukan dari panel Manajer:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Buka **Kelola Bahan Baku** untuk mengimpor bahan.
+2. Buka **Kelola Menu** untuk mengimpor menu.
+3. Buka **Kelola Resep** untuk mengimpor resep.
+
+Lokasi layanan impor:
+
+- `app/Services/ImportBahanBakuService.php`
+- `app/Services/ImportMenuService.php`
+- `app/Services/ImportResepService.php`
+
+## 4. Cara Memasang APK
+
+Folder proyek APK berada pada `mobile/`. APK untuk wawancara disimpan pada folder `apk/`.
+
+```powershell
+cd C:\laragon\www\cafesenja\mobile
+npm install
+npm run build
+npx cap sync android
+npx cap open android
+```
+
+Bangun APK melalui Android Studio. APK harus memanggil alamat IP LAN server, bukan `localhost` atau `127.0.0.1`.
+
+Contoh alamat API:
+
+```text
+http://192.168.1.10:8000/api
+```
+
+Setelah alamat server diperbarui, jalankan:
+
+```powershell
+npm run build
+npx cap sync android
+```
+
+## 5. Akun Uji
+
+| Peran | Nomor HP | Password | Keterangan |
+|---|---|---|---|
+| Manajer | 0899007711 | 12345678 | Login melalui panel web Manager |
+| Kasir | 0800007711 | 12345678 | Login melalui halaman web Kasir |
+| Pelanggan | Daftar melalui APK | Minimal 8 karakter | Nomor HP unik dan minimal 10 digit |
+
+Seeder juga membuat pelanggan Ezar dengan nomor `08993754765` dan password `12345678`. Untuk demo, sebaiknya pelanggan baru dibuat melalui APK karena nomor demo kurang dari 10 digit.
+
+## 6. Letak Berkas Penting
+
+- Migrasi: `database/migrations/`
+- Seeder: `database/seeders/DatabaseSeeder.php`
+- Panel Manajer: `app/Filament/`
+- Route Kasir: `routes/web.php`
+- Controller Kasir: `app/Http/Controllers/Kasir/`
+- Controller API pelanggan: `app/Http/Controllers/Api/MobileApiController.php`
+- Route API: `routes/api.php`
+- APK: `mobile/`
+- HPP dan margin: `app/Filament/Clusters/Laporan/Resources/HppMargins/Tables/HppMarginsTable.php`
+- Integrasi Supplier: `app/Services/HargaService.php`
+- Impor bahan/menu/resep: `app/Services/ImportBahanBakuService.php`, `app/Services/ImportMenuService.php`, `app/Services/ImportResepService.php`
+
+Jalankan ulang seeder:
+
+```powershell
+php artisan db:seed
+```
+
+## 7. Keputusan dan Aturan yang Ditentukan
+
+### Nomor HP pelanggan
+
+- Hanya angka, minimal 10 digit, maksimal 15 digit.
+- Nomor HP tidak boleh dipakai lebih dari satu akun.
+
+### Password pelanggan
+
+- Pendaftaran memakai password minimal 8 karakter.
+- Login menggunakan nomor HP dan password.
+- Password sementara hasil reset Kasir wajib diganti saat login berikutnya.
+
+### Meja dan pembayaran
+
+- Nomor meja hanya 1 sampai 10.
+- Metode pembayaran hanya `Tunai` atau `QRIS`.
+- Sistem hanya mencatat metode pembayaran, sedangkan penerimaan uang dilakukan di luar sistem.
+
+### Perhitungan pesanan
+
+- Subtotal = Σ(harga satuan menu × jumlah porsi).
+- Service charge = 5% dari subtotal.
+- Pajak = 10% dari subtotal + service charge.
+- Total = subtotal + service charge + pajak.
+
+Nilai subtotal, service charge, pajak, dan total disimpan saat pesanan dibuat sehingga struk lama tidak berubah ketika harga menu diperbarui.
+
+### HPP dan margin
+
+- HPP = Σ(takaran resep × harga bahan per satuan dasar).
+- Margin = harga jual menu − HPP.
+
+### Stok dan menu
+
+- Stok berkurang saat pesanan dibuat sesuai gabungan kebutuhan seluruh item.
+- Pesanan ditolak jika bahan gabungan tidak mencukupi.
+- Menu tanpa resep atau menu nonaktif tidak dapat dipesan.
+- Menu otomatis Habis jika takaran satu porsi tidak tersedia.
+- Pembatalan hanya saat status Baru dan hanya oleh Kasir.
+- Stok dikembalikan ketika pesanan dibatalkan saat status Baru.
+- Setelah Diproses, pesanan tidak dapat dibatalkan.
+- Status hanya boleh berubah Baru → Diproses → Selesai.
+
+### Batas minimum
+
+Batas minimum awal setiap bahan hasil impor adalah 0. Bahan menipis jika stoknya kurang dari atau sama dengan batas minimum.
+
+### Penanganan data awal CSV
+
+- Header dan nama dibersihkan dari spasi serta BOM pada awal berkas.
+- Satuan `kg` dikonversi ke `g` dengan pengali 1.000.
+- Satuan `liter` dikonversi ke `ml` dengan pengali 1.000.
+- Satuan `pcs` tetap `pcs`.
+- Harga dibagi pengali konversi sehingga tersimpan sebagai harga per satuan dasar.
+- Nama bahan dan kode diperiksa agar data ganda tidak masuk.
+- Nama bahan salah ketik diresep dicocokkan
+- Baris data tidak valid, duplikat, atau tidak lengkap dilewati.
+- Nama bahan pada resep dicocokkan dengan bahan berdasarkan nama yang dinormalisasi dan satuan yang sama.
+- Bahan yang tidak terdaftar pada CSV bahan tidak diimpor ke resep.
+
+### Supplier
+
+Supplier dipanggil dengan API key pada header `X-API-Key`. Harga lama tetap dipakai jika layanan Supplier gagal diakses. Tanggal pembaruan terakhir disimpan pada data bahan.
+
+## 8. Lembar Self-Check
+
+| No | Butir Penerimaan | Klaim | Langkah Uji Singkat |
+|---|---|---|---|
+| 1 | Kelola bahan, nama tidak ganda, menu aktif/nonaktif, resep multi-bahan dan takaran | Ya | Login Manajer; buat/edit bahan, menu, dan resep; aktifkan/nonaktifkan menu. |
+| 2 | Stok masuk, batas minimum, dan daftar bahan menipis | Ya | Buat stok masuk; ubah batas minimum; buka laporan bahan menipis. |
+| 3 | Pesanan beberapa item; stok berkurang sesuai resep × jumlah; menu tanpa resep/nonaktif ditolak | Ya | Buat pesanan dua item; bandingkan stok; coba menu tanpa resep dan menu nonaktif. |
+| 4 | Pesanan ditolak bila gabungan kebutuhan bahan tidak cukup | Ya | Buat pesanan yang memakai bahan sama pada beberapa item dengan jumlah melebihi stok gabungan. |
+| 5 | Menu otomatis berstatus Habis | Ya | Kurangi stok sampai satu porsi tidak tersedia; cek status dan coba pesan menu. |
+| 6 | Status berjenjang; loncat ditolak; batal hanya saat Baru oleh Kasir; stok kembali | Ya | Uji Baru → Diproses → Selesai dan loncatan status; batalkan pesanan Baru. |
+| 7 | Struk service 5%, pajak 10%, total; struk lama tidak berubah | Ya | Buat pesanan; cek rincian struk; ubah harga menu; buka struk lama. |
+| 8 | HPP dan margin per menu | Ya | Buka menu HPP & Margin; bandingkan perhitungan dengan rumus resep. |
+| 9 | Laporan dan hak akses peran; Kasir tidak melihat HPP/resep/laporan; Manajer tidak mengubah pesanan | Ya | Login setiap peran; coba halaman lewat alamat langsung. |
+| 10 | Impor CSV; satuan dinormalisasi; typo dicocokkan; bahan tidak dikenal dilewati; batas awal 0 | Sebagian | Import CSV; cek satuan, bahan, resep, dan laporan baris dilewati. |
+| 11 | Integrasi Supplier API key, fallback harga lama dan tanggal | Sebagian | Uji API berhasil dan API gagal; cek harga lama tetap dipakai. |
+| 12 | Akun pelanggan APK lengkap | Ya | Daftar; login; ganti password; reset oleh Kasir; login dengan password sementara. |
+| 13 | Pelanggan APK memesan dengan nomor meja dan aturan stok; satu pesanan Baru | Ya | Buat pesanan APK; coba pesanan kedua saat pesanan Baru masih ada; bandingkan stok. |
+| 14 | Pelanggan hanya melihat status dan struk miliknya sendiri | Ya | Login dua akun pelanggan; cek riwayat dan struk masing-masing. |
+
+### Fitur Opsional
+
+Belum ada klaim fitur opsional O1 sampai O5 pada dokumentasi ini.
+
+## 9. Belum Selesai / Keterbatasan
+
+- APK saat ini memakai token yang disimpan pada kolom `remember_token`. Integrasi autentikasi Laravel Sanctum belum dipastikan digunakan.
+- Pembatasan akses untuk semua halaman web masih perlu dicoba lewat alamat langsung, terutama untuk memastikan Manajer dan Pelanggan tidak bisa membuka halaman Kasir.
+
+## 10. Referensi dan Bantuan Alat
+
+- Dokumentasi Laravel dan Filament.
+- Dokumentasi Ionic React, React, TypeScript, Vite, dan Capacitor.
+- ChatGPT,GitHub Copilot,Gemini digunakan untuk membantu membuat APK pelanggan, logika JavaScript/TypeScript, rumus perhitungan HPP dan margin, integrasi API, debugging, penentuan solusi teknis, penyesuaian style UI, dan sistem Import data CSV.
+- Hasil bantuan AI diperiksa dan disesuaikan dengan kebutuhan aplikasi serta aturan Kedai Kopi Senja.
+
+## 11. Perintah Pengujian
+
+```powershell
+php artisan test
+npm --prefix mobile run test:unit
+npm --prefix mobile run build
+```

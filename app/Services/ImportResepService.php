@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\BahanBaku;
 use App\Models\Menu;
 use App\Models\Resep;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -47,6 +48,8 @@ class ImportResepService
                 throw new RuntimeException('Format kolom CSV tidak sesuai.');
             }
 
+            $daftarBahan = BahanBaku::all();
+
             $berhasil = 0;
             $dilewati = 0;
 
@@ -58,10 +61,10 @@ class ImportResepService
 
                 $data = array_combine($header, $row);
 
-                $kodeMenu = trim($data['kode_menu']);
+                $kodeMenu = strtoupper(trim($data['kode_menu']));
                 $namaBahan = trim($data['nama_bahan']);
                 $takaran = trim($data['takaran']);
-                $satuan = strtolower(trim($data['satuan']));
+                $satuan = $this->normalisasiSatuan($data['satuan']);
 
                 if (
                     $kodeMenu === '' ||
@@ -74,14 +77,12 @@ class ImportResepService
                 }
 
                 $menu = Menu::where('kode', $kodeMenu)->first();
-
-                // Nama bahan dicocokkan persis sesuai CSV.
-                $bahan = BahanBaku::where('nama', $namaBahan)->first();
+                $bahan = $this->cocokkanBahan($namaBahan, $daftarBahan);
 
                 if (
                     ! $menu ||
                     ! $bahan ||
-                    $bahan->satuan !== $satuan
+                    $this->normalisasiSatuan($bahan->satuan) !== $satuan
                 ) {
                     $dilewati++;
                     continue;
@@ -109,5 +110,52 @@ class ImportResepService
         } finally {
             fclose($file);
         }
+    }
+
+    private function normalisasiSatuan(string $satuan): string
+    {
+        $satuan = strtolower(trim($satuan));
+
+        return match ($satuan) {
+            'gram', 'gr', 'grams' => 'g',
+            'mililiter', 'milliliter', 'cc' => 'ml',
+            'buah', 'cup', 'lembar', 'pc', 'piece', 'pieces' => 'pcs',
+            default => $satuan,
+        };
+    }
+
+    private function cocokkanBahan(string $namaCsv, Collection $daftarBahan): ?BahanBaku
+    {
+        $target = strtolower(preg_replace('/\s+/', ' ', trim($namaCsv)));
+
+        // 1. Cek kecocokan persis (case-insensitive)
+        $exact = $daftarBahan->first(
+            fn (BahanBaku $b) => strtolower(trim($b->nama)) === $target
+        );
+
+        if ($exact) {
+            return $exact;
+        }
+
+        // 2. Cek kemiripan typo ringan (misal: "Biji kopi arabica" -> "Biji kopi arabika")
+        $kandidatTerbaik = null;
+        $persenTertinggi = 0.0;
+
+        foreach ($daftarBahan as $bahan) {
+            $namaDb = strtolower(preg_replace('/\s+/', ' ', trim($bahan->nama)));
+            similar_text($target, $namaDb, $persen);
+
+            if ($persen > $persenTertinggi) {
+                $persenTertinggi = $persen;
+                $kandidatTerbaik = $bahan;
+            }
+        }
+
+        // Ambang batas 85% cukup untuk menangkap typo 1-2 huruf tanpa salah mencocokkan bahan asing
+        if ($kandidatTerbaik && $persenTertinggi >= 85.0) {
+            return $kandidatTerbaik;
+        }
+
+        return null;
     }
 }

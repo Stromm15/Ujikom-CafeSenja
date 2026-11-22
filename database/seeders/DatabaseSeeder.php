@@ -21,22 +21,22 @@ class DatabaseSeeder extends Seeder
             'role' => 'manager',
             'nama' => 'Rani',
             'no_hp' => '0899007711',
-            'password' => '123',
+            'password' => '12345678',
             'wajib_ganti_pw' => false,
         ]);
 
         User::create([
             'role' => 'kasir',
-            'nama' => 'Arfa',
+            'nama' => 'Ardi',
             'no_hp' => '0800007711',
-            'password' => '123',
+            'password' => '12345678',
             'wajib_ganti_pw' => false,
         ]);
 
         User::create([
             'role' => 'pelanggan',
-            'nama' => 'Sukirman',
-            'no_hp' => '08129277',
+            'nama' => 'Ezar',
+            'no_hp' => '08993754765',
             'password' => '12345678',
             'wajib_ganti_pw' => false,
         ]);
