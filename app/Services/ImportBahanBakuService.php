@@ -42,7 +42,7 @@ class ImportBahanBakuService
 
         $berhasil = 0;
         $dilewati = 0;
-        $laporan = [];
+        $laporan = []; 
         $kodeDitemukan = [];
 
         $nomorBaris = 1;

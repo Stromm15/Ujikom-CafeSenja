@@ -80,7 +80,27 @@ Lokasi layanan impor:
 
 ## 4. Cara Memasang APK
 
-Folder proyek APK berada pada `mobile/`. APK untuk wawancara disimpan pada folder `apk/`.
+### Build APK untuk HP fisik
+
+APK pelanggan harus memanggil alamat IPv4 laptop pada jaringan Wi-Fi, bukan `localhost`, `127.0.0.1`, atau alamat emulator. Pastikan laptop dan HP terhubung ke jaringan Wi-Fi yang sama. Cari IPv4 laptop melalui Command Prompt atau PowerShell dengan perintah:
+
+```powershell
+ipconfig
+```
+
+Catat alamat pada bagian `IPv4 Address` untuk koneksi Wi-Fi aktif, misalnya `192.168.1.6`. Buka berkas alamat API proyek:
+
+```text
+mobile/src/config/api.ts
+```
+
+Ubah nilai `API_URL` agar memakai IPv4 laptop:
+
+```ts
+export const API_URL = 'http://192.168.1.6:8000/api';
+```
+
+Selanjutnya, buka terminal pada folder proyek utama dan jalankan:
 
 ```powershell
 cd C:\laragon\www\cafesenja\mobile
@@ -90,20 +110,52 @@ npx cap sync android
 npx cap open android
 ```
 
-Bangun APK melalui Android Studio. APK harus memanggil alamat IP LAN server, bukan `localhost` atau `127.0.0.1`.
-
-Contoh alamat API:
+Tunggu proses Gradle Sync selesai di Android Studio, lalu pilih **Build > Build Bundle(s) / APK(s) > Build APK(s)**. APK debug yang dihasilkan ada pada:
 
 ```text
-http://192.168.1.10:8000/api
+mobile/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Setelah alamat server diperbarui, jalankan:
+Untuk menyimpan salinan hasil build agar mudah ditemukan, buat folder `apk` dan salin APK dari folder `mobile`:
 
 ```powershell
+cd C:\laragon\www\cafesenja
+New-Item -ItemType Directory -Force apk
+Copy-Item .\mobile\android\app\build\outputs\apk\debug\app-debug.apk .\apk\kopi-senja-debug.apk
+```
+
+### Instal dan jalankan
+
+Pindahkan `apk/kopi-senja-debug.apk` ke HP Android, buka file tersebut, lalu izinkan pemasangan aplikasi dari sumber yang dipakai bila Android memintanya. Jalankan MySQL/MariaDB dan server Laravel dari folder proyek:
+
+```powershell
+cd C:\laragon\www\cafesenja
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+Pastikan server dapat diakses dari jaringan lokal. Jika Windows Firewall memblokir, tambahkan izin untuk port `8000` pada jaringan privat/trusted. Uji dari browser HP dengan membuka:
+
+```text
+http://192.168.1.6:8000/up
+```
+
+Ganti `192.168.1.6` dengan IPv4 laptop yang sebenarnya. Browser HP harus menampilkan halaman status Laravel sebelum APK dicoba.
+
+### Pembaruan alamat server
+
+APK menyimpan alamat server pada saat proses build. Jika IPv4 laptop berubah, ubah kembali nilai `API_URL` di `mobile/src/config/api.ts`, lalu jalankan ulang:
+
+```powershell
+cd C:\laragon\www\cafesenja\mobile
 npm run build
 npx cap sync android
 ```
+
+Bangun APK baru di Android Studio dan pasang ulang pada HP. Konfigurasi HTTP/cleartext ini digunakan untuk pengujian lokal. Pada deployment produksi, gunakan HTTPS dan hapus penggunaan HTTP yang tidak aman.
+
+### Alat bantu
+
+GitHub Copilot, ChatGPT, dan Gemini digunakan sebagai asisten untuk membantu membuat APK, debugging, penentuan solusi teknis, dan penyusunan dokumentasi. Semua saran diperiksa, disesuaikan dengan struktur proyek, dan diuji melalui build serta pengujian aplikasi yang tersedia.
 
 ## 5. Akun Uji
 
