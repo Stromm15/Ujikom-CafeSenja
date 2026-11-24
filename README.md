@@ -66,6 +66,12 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 ### Impor CSV
 
+Data awal tersedia pada folder `data_awal/`:
+
+- `data_awal/bahan.csv` — data bahan baku.
+- `data_awal/menu.csv` — data menu.
+- `data_awal/resep.csv` — data resep dan takaran bahan.
+
 Impor CSV dilakukan dari panel Manajer:
 
 1. Buka **Kelola Bahan Baku** untuk mengimpor bahan.

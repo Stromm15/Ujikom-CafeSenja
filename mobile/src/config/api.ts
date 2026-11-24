@@ -1,5 +1,5 @@
 // IP laptop
-export const API_URL = 'http://192.168.1.6:8000/api';
+export const API_URL = 'http://10.53.105.133:8000/api';
 
 export async function apiFetch(endpoint: string, options: RequestInit = {}) {
   const token = localStorage.getItem('token');
