@@ -186,6 +186,8 @@ Seeder juga membuat pelanggan Ezar dengan nomor `08993754765` dan password `1234
 - HPP dan margin: `app/Filament/Clusters/Laporan/Resources/HppMargins/Tables/HppMarginsTable.php`
 - Integrasi Supplier: `app/Services/HargaService.php`
 - Impor bahan/menu/resep: `app/Services/ImportBahanBakuService.php`, `app/Services/ImportMenuService.php`, `app/Services/ImportResepService.php`
+- ERD dan UML: `docs/`
+- Data awal(CSV): `data_awal/`
 
 Jalankan ulang seeder:
 
